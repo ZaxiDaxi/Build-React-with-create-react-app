@@ -1,38 +1,132 @@
-.App {
+.app {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(19, 126, 106, 0.16), transparent 34%),
+    #f4f0e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+.receipt {
+  width: min(100%, 420px);
+  background: #fffdf8;
+  border: 1px solid #e1d8c8;
+  box-shadow: 0 24px 60px rgba(49, 42, 31, 0.16);
+  color: #27221b;
+  padding: 32px;
+}
+
+.receipt-header {
+  text-align: center;
+  border-bottom: 1px dashed #b9ab96;
+  padding-bottom: 22px;
+}
+
+.receipt-eyebrow {
+  color: #137e6a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+}
+
+.receipt h1 {
+  font-size: 2rem;
+  margin: 0 0 10px;
+}
+
+.receipt p {
+  margin: 4px 0;
+}
+
+.receipt-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  border-bottom: 1px dashed #b9ab96;
+  padding: 22px 0;
+}
+
+.receipt-meta div,
+.receipt-summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.receipt-meta div {
+  flex-direction: column;
+}
+
+.receipt-meta span,
+.receipt-row-heading,
+.receipt-summary span:first-child,
+.receipt-footer {
+  color: #746957;
+}
+
+.receipt-meta strong {
+  font-size: 0.95rem;
+}
+
+.receipt-items {
+  border-bottom: 1px dashed #b9ab96;
+  padding: 18px 0;
+}
+
+.receipt-row {
+  display: grid;
+  grid-template-columns: 1fr 48px 90px;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.receipt-row span:nth-child(2),
+.receipt-row span:nth-child(3) {
+  text-align: right;
+}
+
+.receipt-row-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.receipt-summary {
+  display: grid;
+  gap: 10px;
+  padding: 20px 0;
+}
+
+.receipt-total {
+  border-top: 1px solid #d6cab8;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-top: 8px;
+  padding-top: 14px;
+}
+
+.receipt-footer {
+  border-top: 1px dashed #b9ab96;
+  font-size: 0.9rem;
+  padding-top: 18px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+@media (max-width: 460px) {
+  .receipt {
+    padding: 24px 18px;
   }
-}
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+  .receipt-meta {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+
+  .receipt-row {
+    grid-template-columns: 1fr 38px 78px;
+    gap: 8px;
   }
 }
